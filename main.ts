@@ -65,10 +65,16 @@
  *    read than the 100%/0% stat pair (c. 2, 4).
  *  #10 advances on a bye.
  *
- * Round 4 (winners 2, 12, 10):
- *  #2 beats #12 — near-tie; #12's "good news / bad news" is slightly
- *    more comic structure, #2 is more flat agent voice reporting speed
- *    metrics, and its proportion is the more absurd one (c. 3, 4).
+ * Round 4 (winners 2, 12, 10) — three entrants, one champion: no bye is
+ * left to give, so #2 plays twice in a row (first #12, then #10), while
+ * #10 plays once; the champion is decided by two wins, not by a bye.
+ *  #2 beats #12 — near-tie on first-read laugh: #12's "good news / bad
+ *    news" structure is slightly more comic, so the criterion-2 gap is
+ *    small; but #2 is the flatter agent voice reporting speed metrics
+ *    and its proportion is the more absurd one, so the gaps on
+ *    criteria 3 and 4 are larger — and per the judge's tie rule (first
+ *    differing criterion decides unless a later one differs by much
+ *    more), the larger later gaps decide it for #2 (c. 3, 4).
  *  #2 beats #10 — #10's double-check is good agent voice, but #2's
  *    absurd proportion is more vivid and funnier on first read (c. 2, 4).
  *
@@ -93,6 +99,13 @@ function gate(entry: string): void {
   }
   if (entry.includes("\n") || entry.includes("\r")) {
     throw new Error("entry must be a single line");
+  }
+  // This entry is pure ASCII, so its byte length must equal its character
+  // length; a mismatch would mean a non-ASCII character slipped in.
+  if (Buffer.byteLength(entry, "utf8") !== entry.length) {
+    throw new Error(
+      `entry must be pure ASCII: ${entry.length} chars but ${Buffer.byteLength(entry, "utf8")} bytes`,
+    );
   }
 }
 
